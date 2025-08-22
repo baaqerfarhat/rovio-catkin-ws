@@ -1,0 +1,20 @@
+<launch>
+  <!-- ROVIO config files -->
+  <param name="filter_config" value="$(find rovio)/cfg/rovio.info"/>
+
+  <!-- Start ROVIO -->
+  <node pkg="rovio" type="rovio_node" name="rovio" output="screen">
+    <!-- Your topic remaps -->
+    <remap from="/cam0/image_raw" to="/camera_image"/>
+    <remap from="/imu0"          to="/sc4/Imu"/>
+
+    <!-- Make sure ROVIO sees your camera YAML (redundant with rovio.info, but helpful) -->
+    <param name="Camera0/CalibrationFile" value="/home/jetson/catkin_ws/src/rovio/cfg/cam0.yaml"/>
+  </node>
+
+  <!-- Launch RViz with your saved config -->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d /home/jetson/catkin_ws/src/rovio/cfg/rovio.rviz" />
+
+  <!-- OPTIONAL: also dump odometry to the terminal -->
+  <!-- <node pkg="rostopic" type="rostopic" name="echo_rovio" args="echo /rovio/odometry" /> -->
+</launch>

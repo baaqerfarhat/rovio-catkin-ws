@@ -1,0 +1,7 @@
+cam0:
+  camera_model: pinhole
+  intrinsics: [188.90, 189.27, 160.87, 117.73]
+  distortion_model: equidistant
+  distortion_coeffs: [-0.0145, 0.0227, -0.0188, 0.0047]
+  resolution: [640, 480]
+  rostopic: /camera_image

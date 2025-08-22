@@ -1,0 +1,25 @@
+<launch>
+  <!-- Use bag /clock -->
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- How much to shift camera timestamps (seconds).
+       Positive means: move camera stamps forward (camera was lagging IMU). -->
+  <arg name="camera_shift" default="2.654"/>
+
+  <!-- ROVIO node (same remaps and cam yaml you use live) -->
+  <node pkg="rovio" type="rovio_node" name="rovio" output="screen">
+    <param name="filter_config" value="$(find rovio)/cfg/rovio.info"/>
+    <param name="Camera0/CalibrationFile" value="/home/jetson/catkin_ws/src/rovio/cfg/cam0.yaml"/>
+    <remap from="/cam0/image_raw" to="/camera_image_shifted"/>
+    <remap from="/imu0"          to="/sc4/Imu"/>
+  </node>
+
+  <!-- Shift /camera_image header.stamp by camera_shift seconds.
+       We rebuild the Image message with a new Header (only stamp changed). -->
+  <node pkg="topic_tools" type="transform" name="cam_time_shift"
+        args="/camera_image /camera_image_shifted sensor_msgs/Image
+              'std_msgs.msg.Header(stamp=rospy.Time.from_sec(m.header.stamp.to_sec()+$(arg camera_shift)),
+                                   frame_id=m.header.frame_id, seq=m.header.seq),
+               m.height, m.width, m.encoding, m.is_bigendian, m.step, m.data'
+              --import std_msgs,rospy"/>
+</launch>

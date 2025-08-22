@@ -1,2 +1,6 @@
 src/*/\.git
 src/*/.git/
+build/
+devel/
+logs/
+.catkin_workspace

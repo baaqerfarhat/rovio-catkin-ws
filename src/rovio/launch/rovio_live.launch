@@ -1,0 +1,11 @@
+<launch>
+  <!-- Load your ROVIO filter config -->
+  <param name="filter_config" value="$(find rovio)/cfg/rovio.info"/>
+  <!-- Point to your camera calibration file (make your own or reuse euroc_cam0.yaml placeholder) -->
+<param name="camera0_config" value="$(find rovio)/cfg/cam0.yaml"/>
+
+  <node pkg="rovio" type="rovio_node" name="rovio" output="screen">
+    <remap from="/cam0/image_raw" to="/camera_image"/>
+    <remap from="/imu0"          to="/sc4/Imu"/>
+  </node>
+</launch>
