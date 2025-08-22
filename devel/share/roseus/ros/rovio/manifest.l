@@ -1,0 +1,1 @@
+/home/jetson/catkin_ws/devel/.private/rovio/share/roseus/ros/rovio/manifest.l
